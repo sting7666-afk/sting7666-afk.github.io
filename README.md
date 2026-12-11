@@ -1,0 +1,1 @@
+# sting7666-afk.github.io
