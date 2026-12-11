@@ -7,26 +7,14 @@
 <title>The Odd Archive Quiz: a free daily history quiz</title>
 <meta name="description" content="A free daily history quiz from The Odd Archive. Ten questions a day on the weird, wild and forgotten corners of history, with the real story behind every answer.">
 <link rel="canonical" href="https://oddarchivequiz.com/">
-<style>
-:root{--bg:#151917;--ink:#f6efdf;--muted:#c9bfa8;--gold:#e0c286;--card:#1d2421}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
-main{max-width:680px;margin:0 auto;padding:40px 20px 60px}
-h1{font-size:2.1em;line-height:1.15;margin:0 0 6px;color:var(--gold);letter-spacing:.02em}
-h2{font-size:1.25em;color:var(--gold);margin:34px 0 8px}
-.tag{color:var(--muted);margin:0 0 26px;font-style:italic}
-.play{display:block;text-align:center;background:var(--gold);color:#151917;font:700 1.25em system-ui,sans-serif;padding:18px;border-radius:12px;text-decoration:none;margin:10px 0 8px}
-.play:active{transform:scale(.98)}.small{color:var(--muted);font-size:.9em;text-align:center;margin:0}
-.card{background:var(--card);border-radius:12px;padding:16px 18px;margin:12px 0}
-ul{padding-left:1.2em}li{margin:4px 0}a{color:var(--gold)}
-footer{border-top:1px solid #2c3531;margin-top:40px;padding-top:16px;color:var(--muted);font-size:.85em}
-</style>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <main>
 <h1>The Odd Archive Quiz</h1>
 <p class="tag">Weird, wild and forgotten history: ten questions a day.</p>
 
-<a class="play" id="play" href="play.html">Play today&rsquo;s Daily</a>
+<a class="play" id="play" href="/play.html">Play today&rsquo;s Daily</a>
 <p class="small">Free. No sign-up. Works on your phone.</p>
 
 <h2>What is it?</h2>
@@ -43,8 +31,8 @@ footer{border-top:1px solid #2c3531;margin-top:40px;padding-top:16px;color:var(-
 </ul>
 </div>
 
-<h2>A taste of the archive</h2>
-<p>Did you know a Roman emperor is said to have declared war on the sea? Or that a dancing plague once swept through a medieval city? The quiz is built from stories like these, with every question checked against a source before it goes in.</p>
+<h2>Stories from the archive</h2>
+<p>Want the longer versions? Read about <a href="/story-disasters.html">history&rsquo;s strangest disasters</a>, <a href="/story-hoaxes.html">famous hoaxes and unsolved mysteries</a>, and <a href="/story-animals.html">the animals that made history weird</a>.</p>
 
 <h2>Where the questions come from</h2>
 <p>Each question is researched and fact-checked, and many include the source we used: museum collections, university libraries and published histories. Where history is uncertain or the story is a legend, the explanation says so.</p>
@@ -52,15 +40,15 @@ footer{border-top:1px solid #2c3531;margin-top:40px;padding-top:16px;color:var(-
 <h2>Follow The Odd Archive</h2>
 <p>New history shorts most days on <a href="https://www.youtube.com/@TheOddArchiveeeeee" rel="noopener">YouTube</a>, <a href="https://www.instagram.com/theoddarchiveeeeee/" rel="noopener">Instagram</a>, <a href="https://www.tiktok.com/@odd.archive78" rel="noopener">TikTok</a> and <a href="https://www.facebook.com/share/1D2kJrKgKr/" rel="noopener">Facebook</a>.</p>
 
-<a class="play" href="play.html" id="play2">Start playing</a>
-
-<footer>
-<p>&copy; 2026 The Odd Archive. Your scores and progress are saved only in your own browser. We don&rsquo;t ask for an account or collect your name.</p>
-</footer>
+<a class="play" href="/play.html" id="play2">Start playing</a>
 </main>
+<footer>
+<nav><a href="/">Home</a><a href="/play.html">Play</a><a href="/stories.html">Stories</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></nav>
+<p>&copy; 2026 The Odd Archive</p>
+</footer>
 <script>
 // Keep tracking tags (e.g. ?src=tt) when moving into the game.
-if (location.search) for (const id of ['play', 'play2']) document.getElementById(id).href = 'play.html' + location.search;
+if (location.search) for (const id of ['play', 'play2']) document.getElementById(id).href = '/play.html' + location.search;
 </script>
 </body>
 </html>
