@@ -7,6 +7,7 @@
     ['Home', '/'],
     ['Stories', '/stories.html'],
     ['About', '/about.html'],
+    ['Support the Archive ☕', '/support.html'],
     ['Contact', '/contact.html'],
     ['Privacy', '/privacy.html'],
   ];
