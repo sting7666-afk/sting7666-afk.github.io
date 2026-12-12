@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | The Odd Archive Quiz</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+main{padding-top:20px;font-family:system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.grid div{background:var(--card);border-radius:12px;padding:12px}
+.grid b{display:block;font-size:24px;color:var(--gold)}.grid span{color:var(--muted);font-size:13px}
+button,input{font:inherit}button.b{width:100%;padding:12px;border-radius:10px;border:0;background:var(--gold);color:#151917;font-weight:700;margin:6px 0;cursor:pointer}
+input{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid #4a4230;background:#151917;color:var(--ink);margin:6px 0}
+#msg{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>Admin</h1>
+<p id="msg">Checking&hellip;</p>
+<div id="ui" hidden>
+<p>This device plays as <b>TheOddArchive</b>: unlimited Daily replays, never on the board.</p>
+<div class="grid" id="stats"></div>
+<button class="b" id="replay">Replay today&rsquo;s Daily</button>
+<h2>Hide a player</h2>
+<input id="hn" placeholder="Exact name, e.g. GreyBadger9402"><button class="b" id="hide">Hide from boards</button><button class="b" id="unhide" style="background:#4a4230;color:var(--ink)">Unhide</button>
+<p id="hm"></p>
+<button class="b" id="out" style="background:#2b1c1a;color:var(--ink)">Turn off admin on this device</button>
+</div>
+</main>
+<script>
+(async () => {
+const API = 'https://api.oddarchivequiz.com';
+const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
+if (location.hash.length > 20) { ls.set('oa-admin', location.hash.slice(1)); history.replaceState(null, '', '/admin.html'); }
+const key = ls.get('oa-admin'), msg = document.getElementById('msg');
+if (!key) { msg.textContent = 'Not an admin device.'; return; }
+const h = () => { const o = {'Content-Type': 'application/json', 'X-OA-Admin': key}; const t = ls.get('oa-lb-token'); if (t) o['X-OA-Token'] = t; return o; };
+const call = async (p, b) => { const r = await fetch(API + p, {method: b ? 'POST' : 'GET', headers: h(), body: b ? JSON.stringify(b) : undefined}); const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); if (j.token) ls.set('oa-lb-token', j.token); return j; };
+try {
+  await call('/admin/claim', {});
+  const s = await call('/admin/stats');
+  document.getElementById('stats').innerHTML = [['players', 'players'], ['today', 'Dailies today'], ['week', 'players this week'], ['emails', 'emails'], ['leagues', 'leagues'], ['flagged', 'flagged scores']]
+    .map(([k, l]) => `<div><b>${s[k]}</b><span>${l}</span></div>`).join('');
+  msg.textContent = 'Admin mode is on for this device.'; document.getElementById('ui').hidden = false;
+} catch (e) { msg.textContent = e.message === 'forbidden' ? 'That admin link is wrong or expired.' : 'Couldn’t reach the server.'; if (e.message === 'forbidden') ls.del('oa-admin'); return; }
+document.getElementById('replay').onclick = () => { const pad = x => String(x).padStart(2, '0'), n = new Date(), day = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`;
+  let S = {}; try { S = JSON.parse(ls.get('odd-archive-v2')) || {}; } catch (e) {} if (S.daily) delete S.daily[day]; if (S.active && S.active.mode === 'daily') S.active = null;
+  ls.set('odd-archive-v2', JSON.stringify(S)); ls.del('oa-home-' + day); ls.del('oa-lb-sub-' + day); location.href = '/'; };
+const hide = async v => { const hm = document.getElementById('hm'); try { const j = await call('/admin/hide', {name: document.getElementById('hn').value.trim(), hidden: v}); hm.textContent = j.changed ? 'Done.' : 'No player with that exact name.'; } catch (e) { hm.textContent = 'Failed: ' + e.message; } };
+document.getElementById('hide').onclick = () => hide(true); document.getElementById('unhide').onclick = () => hide(false);
+document.getElementById('out').onclick = () => { ls.del('oa-admin'); location.reload(); };
+})();
+</script>
+</body>
+</html>

@@ -94,6 +94,7 @@ main>h1:first-child,main>h1:first-of-type,.top{padding-right:58px}
     if (daily) daily.after(card(true));
   };
   new MutationObserver(decorate).observe(game, { childList: true }); decorate();
+  const lb = document.createElement('script'); lb.src = '/lb.js'; lb.defer = true; document.head.appendChild(lb);   // leaderboard card
   // /play.html?go=daily (from the homepage button) drops straight into today's quiz.
   if (new URLSearchParams(location.search).get('go') === 'daily') { const b = document.getElementById('daily'); if (b) b.click(); }
 })();

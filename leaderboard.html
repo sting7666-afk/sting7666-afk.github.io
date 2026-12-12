@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard | The Odd Archive Quiz</title>
+<meta name="description" content="This week's top players in The Odd Archive's free daily history quiz.">
+<link rel="stylesheet" href="/style.css">
+<style>
+main{padding-top:20px}
+.tabs{display:flex;gap:8px;margin:0 0 14px}.tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;border:1.5px solid #4a4230;font:700 14px system-ui,sans-serif;color:var(--muted)}
+.tabs button.on{border-color:var(--gold);color:var(--gold)}
+ol.board{list-style:none;margin:0;padding:0;font:15px/1.4 system-ui,sans-serif}
+ol.board li{display:flex;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid #2c3531}
+ol.board li .r{width:2em;color:var(--muted);font-weight:700}ol.board li .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ol.board li .s{color:var(--gold);font-weight:700}ol.board li .d{color:var(--muted);font-size:12px;width:3.2em;text-align:right}
+ol.board li.me{background:#262f2b;border-radius:10px}
+.note{font:14px/1.5 system-ui,sans-serif;color:var(--muted)}
+.cta{display:block;text-align:center;background:var(--gold);color:#151917;font:700 1.1em system-ui,sans-serif;padding:14px;border-radius:12px;text-decoration:none;margin:18px 0 8px;border:0;width:100%;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<p class="brand" style="font:700 .8em system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 4px">The Odd Archive Quiz</p>
+<h1 id="title" style="padding-right:58px">Leaderboard</h1>
+<p class="note" id="sub">Ranked by correct answers in the Daily, points break ties. The weekly board resets every Monday.</p>
+<div class="tabs"><button id="t-week" class="on">This week</button><button id="t-day">Today</button></div>
+<ol class="board" id="board"><li class="note">Loading&hellip;</li></ol>
+<div id="act"></div>
+<p class="note">Names are random and anonymous. <a href="/privacy.html">Privacy</a></p>
+</main>
+<script>
+(() => {
+const API = 'https://api.oddarchivequiz.com';
+const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const flag = cc => /^[A-Z]{2}$/.test(cc || '') ? String.fromCodePoint(...[...cc].map(c => 127397 + c.charCodeAt(0))) : '🏳️';
+const pad = x => String(x).padStart(2, '0'), n = new Date(), today = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`;
+const league = (new URLSearchParams(location.search).get('league') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const h = () => { const o = {'Content-Type': 'application/json'}; const t = ls.get('oa-lb-token'); if (t) o['X-OA-Token'] = t; return o; };
+let scope = 'week';
+if (league && !ls.get('oa-lb-token')) ls.set('oa-lb-join', league);   // no player yet: join automatically after their first Daily
+async function load() {
+  const b = document.getElementById('board'), act = document.getElementById('act');
+  try {
+    const r = await fetch(`${API}/board?scope=${scope}&day=${today}${league ? '&league=' + league : ''}`, {headers: h()}); const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.status);
+    if (j.league) { document.getElementById('title').textContent = j.league.name; document.getElementById('sub').textContent = `Private league · ${j.league.members} member${j.league.members === 1 ? '' : 's'} · weekly board resets every Monday.`; }
+    b.innerHTML = j.top.length ? j.top.map(r => `<li class="${j.me && j.me.name === r.name ? 'me' : ''}"><span class="r">${r.rank}</span><span class="n">${flag(r.country)} ${esc(r.name)}</span><span class="d">${scope === 'week' ? r.days + 'd' : r.points + 'pt'}</span><span class="s">${r.correct}</span></li>`).join('')
+      : `<li class="note">Nobody on the board yet ${scope === 'week' ? 'this week' : 'today'}. Be the first.</li>`;
+    if (j.me && j.me.rank && j.me.rank > 50) b.insertAdjacentHTML('beforeend', `<li class="me"><span class="r">${j.me.rank}</span><span class="n">${flag(j.me.country)} ${esc(j.me.name)} (you)</span><span class="s">${j.me.correct}</span></li>`);
+    if (league && j.me && j.me.inLeague === false) act.innerHTML = '<button class="cta" id="join">Join this league</button>';
+    else if (league && !j.me) act.innerHTML = '<a class="cta" href="/">Play today’s Daily to join</a><p class="note">You’ll join this league automatically when you finish.</p>';
+    else act.innerHTML = '<a class="cta" href="/play.html?go=daily">▶ Play today’s Daily</a>';
+    if (league && !j.me) ls.set('oa-lb-join', league);
+    const jb = document.getElementById('join');
+    if (jb) jb.onclick = async () => { const r2 = await fetch(API + '/league/join', {method: 'POST', headers: h(), body: JSON.stringify({code: league})}); if (r2.ok) load(); else jb.textContent = 'Couldn’t join. Try again.'; };
+  } catch (e) { b.innerHTML = `<li class="note">${e.message === 'no such league' ? 'That league link doesn’t exist.' : 'Leaderboard unavailable right now.'}</li>`; }
+}
+for (const s of ['week', 'day']) document.getElementById('t-' + s).onclick = () => { scope = s; document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.id === 't-' + s)); load(); };
+load();
+})();
+</script>
+<script src="/nav.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25ed15ce21324cdaa993d392e4ece03a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
