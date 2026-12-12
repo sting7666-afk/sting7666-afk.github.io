@@ -4,6 +4,8 @@
   if (document.querySelector('.oa-nav-btn')) return;
   const LINKS = [
     ['Play today’s Daily', '/play.html', true],
+    ['🏆 Leaderboard', '/leaderboard.html'],
+    ['📬 Daily by email', '/#signup'],
     ['Home', '/'],
     ['Stories', '/stories.html'],
     ['About', '/about.html'],
