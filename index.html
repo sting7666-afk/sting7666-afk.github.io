@@ -9,29 +9,36 @@
 <link rel="canonical" href="https://oddarchivequiz.com/">
 <link rel="stylesheet" href="/style.css">
 <style>
-.play.big{font-size:1.45em;padding:20px;box-shadow:0 6px 22px rgba(224,194,134,.25)}
-.teaser{border:1px solid #3a3326;margin-top:22px}
-.teaser .eyebrow{font:700 .78em system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2px 0 6px}
-.teaser .q{font-size:1.15em;margin:0 0 12px}
-.teaser .opts{display:grid;gap:8px;margin-bottom:10px}
-.teaser .opts a{display:block;padding:12px 14px;border:1.5px solid #4a4230;border-radius:10px;color:var(--ink);text-decoration:none;font:600 1em system-ui,sans-serif;background:#151917}
-.teaser .opts a:active{border-color:var(--gold)}
+main{padding-top:20px}
+.brand{font:700 .8em system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+h1.today{font-size:1.7em;margin:0 0 14px;padding-right:58px}
+.qcard{background:var(--card);border:1px solid #3a3326;border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.qn{font:700 .75em system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+.qq{font-size:1.08em;line-height:1.4;margin:0 0 10px}
+.qo{display:grid;gap:7px}
+.qo button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;padding:11px 13px;border:1.5px solid #4a4230;border-radius:10px;background:#151917;color:var(--ink);font:600 .98em/1.3 system-ui,sans-serif;cursor:pointer}
+.qo button b{color:var(--gold);min-width:1em}
+.qo button.ok{border-color:#7fb36a;background:#1f2b1c}.qo button.no{border-color:#c8574a;background:#2b1c1a}
+.qo button[disabled]{cursor:default}
+.qx{font-size:.92em;color:var(--muted);margin:10px 0 0}.qx b{color:var(--ink)}
+.score{text-align:center;font:700 1.05em system-ui,sans-serif;margin:4px 0 0;min-height:1.2em}
+.play.big{font-size:1.35em;padding:18px;box-shadow:0 6px 22px rgba(224,194,134,.25);margin-top:14px}
+.kofi{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;margin:14px 0 6px;text-decoration:none;color:var(--ink);font:15px/1.35 system-ui,sans-serif}
+.kofi .cup{font-size:26px}.kofi .go{margin-left:auto;background:var(--gold);color:#151917;font-weight:700;border-radius:10px;padding:8px 12px;white-space:nowrap}
+.skel{color:var(--muted);font-style:italic;margin:0 0 12px}
 </style>
 </head>
 <body>
 <main>
-<h1>The Odd Archive Quiz</h1>
-<p class="tag">Weird, wild and forgotten history: ten questions a day.</p>
+<p class="brand">The Odd Archive Quiz</p>
+<h1 class="today" id="title">Today&rsquo;s Daily: 3 to warm up</h1>
+<div id="qs"><p class="skel">Loading today&rsquo;s questions&hellip;</p></div>
+<p class="score" id="score" aria-live="polite"></p>
 
-<a class="play big" id="play" href="/play.html?go=daily">▶ Play today&rsquo;s quiz</a>
-<p class="small">10 questions · about 3 minutes · free, no sign-up</p>
+<a class="play big" id="play" href="/play.html?go=daily">&#9654; Play the full Daily (10 questions)</a>
+<p class="small">About 3 minutes &middot; free, no sign-up &middot; same questions for everyone today</p>
 
-<div class="card teaser">
-<p class="eyebrow">Can you get this one?</p>
-<p class="q">George Washington&rsquo;s dentures were made from&hellip;</p>
-<div class="opts" id="tq"><a href="/play.html?go=daily">Wood</a><a href="/play.html?go=daily" data-ok>Human &amp; hippo teeth</a><a href="/play.html?go=daily">Whale bone</a></div>
-<p class="small" id="tmsg">Tap an answer, then try today&rsquo;s ten.</p>
-</div>
+<a class="kofi" href="https://ko-fi.com/theoddarchivequiz" target="_blank" rel="noopener"><span class="cup">&#9749;</span><span>Enjoying it? The quiz is free and independent.</span><span class="go">Buy us a coffee</span></a>
 
 <h2>What is it?</h2>
 <p>The Odd Archive Quiz is a free history game from <strong>The Odd Archive</strong>, the channel behind short videos about the strangest true stories from the past. Every day there is a new Daily of ten questions, the same for every player, so you can compare scores with your friends.</p>
@@ -55,7 +62,6 @@
 
 <h2>Follow The Odd Archive</h2>
 <p>Hand-drawn history Shorts every day, plus longer episodes on the strangest US presidents, on <a href="https://www.youtube.com/@OddArchiveQuiz" rel="noopener">YouTube</a>, <a href="https://www.instagram.com/theoddarchivequiz/" rel="noopener">Instagram</a>, <a href="https://www.tiktok.com/@theoddarchiveeeeee" rel="noopener">TikTok</a> and <a href="https://www.facebook.com/1537551032781265" rel="noopener">Facebook</a>.</p>
-<p>Enjoying it? The quiz is free and independent. <a href="https://ko-fi.com/theoddarchivequiz" rel="noopener">Buy us a coffee ☕</a> to keep new questions coming.</p>
 
 <a class="play" href="/play.html?go=daily" id="play2">▶ Play today&rsquo;s quiz</a>
 </main>
@@ -68,12 +74,90 @@
 if (location.search) document.querySelectorAll('a[href^="/play.html"]').forEach(a => { a.href = '/play.html?go=daily&' + location.search.slice(1); });
 </script>
 <script>
-document.querySelectorAll('#tq a').forEach(a => a.addEventListener('click', e => {
-  e.preventDefault(); const ok = a.hasAttribute('data-ok');
-  document.querySelectorAll('#tq a').forEach(b => { b.style.borderColor = b.hasAttribute('data-ok') ? '#7fb36a' : (b === a ? '#c8574a' : ''); });
-  document.getElementById('tmsg').innerHTML = (ok ? '<b>Correct.</b> ' : '<b>Nope.</b> ') + 'Human teeth, hippo ivory and metal springs. Never wood. Now today&rsquo;s ten&hellip;';
-  setTimeout(() => { location.href = a.href; }, 1600);
-}));
+// Today's first 3 Daily questions, chosen and ordered exactly as the game does (code copied from play.html).
+(async () => {
+const DAILY_EPOCH = [2026, 12, 1];          // Daily #1. Set to launch day before release.
+const ROUND = 10;
+function hash(str) {   // FNV-1a + murmur3 finaliser (same as tools/build_questions.py for ASCII)
+  let h = 2166136261 >>> 0;
+  for (let k = 0; k < str.length; k++) { h ^= str.charCodeAt(k); h = Math.imul(h, 16777619) >>> 0; }
+  h ^= h >>> 16; h = Math.imul(h, 0x85EBCA6B) >>> 0; h ^= h >>> 13; h = Math.imul(h, 0xC2B2AE35) >>> 0; h ^= h >>> 16;
+  return h >>> 0;
+}
+function rng(seedStr) { let a = hash(seedStr); return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function shuffle(arr, r = Math.random) { const a = [...arr]; for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+const pad = n => String(n).padStart(2, '0');
+function dateKey(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function dayNumber(key) { const [y, m, d] = key.split('-').map(Number); const [ey, em, ed] = DAILY_EPOCH; return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ey, em - 1, ed)) / 86400000) + 1; }
+function dailyIds(key) {
+  if (!SCHEDULE[key]) return dailyFallback(key);
+  const fixed = SCHEDULE[key].filter(id => BY_ID.has(id));
+  if (fixed.length >= Math.min(ROUND, BANK.length)) return fixed.slice(0, ROUND);
+  // A scheduled question was withdrawn: top up in a fixed order so players on the same pack still match.
+  const extra = BANK.filter(q => !fixed.includes(q.id)).sort((a, b) => (hash(key + '|' + a.id) - hash(key + '|' + b.id)) || (a.id < b.id ? -1 : 1));
+  return [...fixed, ...extra.map(q => q.id)].slice(0, ROUND);
+}
+function dailyFallback(key) {
+  const n = BANK.length, want = Math.min(ROUND, n), out = [], cache = {};
+  const orderFor = c => cache[c] || (cache[c] = [...BANK].sort((a, b) => (hash(c + '|' + a.id) - hash(c + '|' + b.id)) || (a.id < b.id ? -1 : 1)));
+  let p = Math.max(0, dayNumber(key) - 1) * ROUND;
+  while (out.length < want && p < (dayNumber(key) + 2) * ROUND + n) {
+    const q = orderFor('cycle' + Math.floor(p / n))[p % n];
+    if (!out.includes(q.id)) out.push(q.id);
+    p++;
+  }
+  return out;
+}
+let BANK = [], BY_ID = new Map(), SCHEDULE = {};
+const box = document.getElementById('qs'), scoreEl = document.getElementById('score');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+try {
+  const html = await (await fetch('/play.html', {cache: 'no-cache'})).text();
+  const m = html.match(/window\.ODD_PACK = (\{[\s\S]*?\});\n/); if (!m) throw new Error('no pack');
+  const pack = JSON.parse(m[1]); BANK = pack.questions; BY_ID = new Map(BANK.map(q => [q.id, q])); SCHEDULE = pack.schedule || {};
+  const key = dateKey(new Date()), ids = dailyIds(key).slice(0, 3);
+  document.getElementById('title').textContent = `Daily #${dayNumber(key)}: can you get 3/3?`;
+  let saved = {}, picksHome = {}; try { const st = JSON.parse(localStorage.getItem('oa-home-' + key)) || {}; saved = st.r || {}; picksHome = st.p || {}; } catch (e) {}
+  box.innerHTML = ids.map((id, k) => { const q = BY_ID.get(id); const opts = shuffle([q.correct, ...q.wrong], rng('opts|' + key + '|' + id));
+    return `<div class="qcard" data-k="${k}"><div class="qn">Question ${k + 1} of 3</div><p class="qq">${esc(q.question)}</p>
+      <div class="qo">${opts.map((o, j) => `<button type="button" data-ok="${o === q.correct ? 1 : 0}"><b>${'ABCD'[j]}</b>${esc(o)}</button>`).join('')}</div>
+      <p class="qx" hidden></p></div>`; }).join('');
+  const total = (fresh) => { const v = Object.values(saved); if (v.length === 3) { scoreEl.textContent = `You got ${v.filter(Boolean).length}/3. Seven more waiting in the full Daily 👇`; if (fresh) setTimeout(() => document.getElementById('play').scrollIntoView({behavior: 'smooth', block: 'center'}), 900); } };
+  const mark = (card, pick) => { const q = BY_ID.get(ids[+card.dataset.k]); const bs = [...card.querySelectorAll('button')];
+    bs.forEach((b, j) => { b.disabled = true; if (b.dataset.ok === '1') b.classList.add('ok'); else if (j === pick) b.classList.add('no'); });
+    const right = bs[pick] && bs[pick].dataset.ok === '1'; const x = card.querySelector('.qx'); x.hidden = false;
+    x.innerHTML = `<b>${right ? 'Correct.' : 'Not quite: it&rsquo;s ' + esc(q.correct) + '.'}</b> ${esc(q.explanation)}`; return right; };
+  box.querySelectorAll('.qcard').forEach(card => { const k = card.dataset.k;
+    if (k in saved && saved[k] !== null) { const bs = [...card.querySelectorAll('button')]; mark(card, k in picksHome ? picksHome[k] : (saved[k] ? bs.findIndex(b => b.dataset.ok === '1') : bs.findIndex(b => b.dataset.ok !== '1'))); }
+    card.querySelectorAll('button').forEach((b, j) => b.addEventListener('click', () => { if (b.disabled) return; saved[k] = mark(card, j); picksHome[k] = j;
+      try { localStorage.setItem('oa-home-' + key, JSON.stringify({r: saved, p: picksHome})); } catch (e) {} total(true); })); });
+  total();
+  // Hand the homepage answers to the game so the Daily continues at the next question (same browser storage).
+  const GKEY = 'odd-archive-v2';
+  const gameState = () => { try { return JSON.parse(localStorage.getItem(GKEY)) || {}; } catch (e) { return {}; } };
+  const playBtns = [...document.querySelectorAll('a[href^="/play.html"]')];
+  const label = () => { const S = gameState(), n = Object.keys(saved).length;
+    if (S.daily && S.daily[key]) return 'See today’s result';
+    if (S.active && S.active.mode === 'daily' && S.active.date === key) return '▶ Continue today’s Daily';
+    return n >= 3 ? '▶ Continue: question 4 of 10' : n ? `▶ Continue: question ${n + 1} of 10` : '▶ Play the full Daily (10 questions)'; };
+  const refresh = () => { document.getElementById('play').textContent = label(); };
+  refresh(); box.addEventListener('click', () => setTimeout(refresh, 0));
+  const handoff = () => { try {
+    const S = gameState(); if (S.daily && S.daily[key]) return;
+    if (S.active && !(S.active.mode === 'daily' && S.active.date === key && !(S.active.i > 0))) return;   // never clobber a round in progress
+    let n = 0; while (n < 3 && (n in saved)) n++; if (!n) return;
+    const all = dailyIds(key), opts = all.map(id => { const q = BY_ID.get(id); return shuffle([q.correct, ...q.wrong], rng('opts|' + key + '|' + id)); });
+    const R = {mode: 'daily', cat: 'All', date: key, ids: all, opts, i: n, score: 0, streak: 0, bestStreak: 0, picks: [], answered: false, relaxed: false, points: 0, pts: [], times: [], qStart: null};
+    S.seen = Array.isArray(S.seen) ? S.seen : []; S.answered = S.answered || 0; S.correct = S.correct || 0;
+    for (let k = 0; k < n; k++) { const q = BY_ID.get(all[k]), ok = !!saved[k];
+      R.picks[k] = (k in picksHome) ? picksHome[k] : (ok ? opts[k].indexOf(q.correct) : opts[k].findIndex(o => o !== q.correct)); R.pts[k] = ok ? 100 : 0; R.times[k] = null;
+      if (ok) { R.score++; R.streak++; R.bestStreak = Math.max(R.bestStreak, R.streak); R.points += 100; } else R.streak = 0;
+      S.seen = S.seen.filter(x => x !== q.id); S.seen.push(q.id); S.answered++; if (ok) S.correct++; }
+    S.active = R; localStorage.setItem(GKEY, JSON.stringify(S));
+  } catch (e) {} };
+  playBtns.forEach(a => a.addEventListener('click', handoff));
+} catch (e) { box.innerHTML = ''; document.getElementById('title').textContent = 'Today’s Daily is ready'; }
+})();
 </script>
 <script src="/nav.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25ed15ce21324cdaa993d392e4ece03a"}'></script><!-- End Cloudflare Web Analytics -->
