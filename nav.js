@@ -7,6 +7,8 @@
     ['🏆 Leaderboard', '/leaderboard.html'],
     ['📬 Daily by email', '/#signup'],
     ['Home', '/'],
+    ['Articles', '/articles/'],
+    ['Quiz archive', '/archive/'],
     ['Stories', '/stories.html'],
     ['About', '/about.html'],
     ['Buy us a coffee ☕', 'https://ko-fi.com/theoddarchivequiz'],
