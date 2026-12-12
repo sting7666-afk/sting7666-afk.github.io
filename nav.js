@@ -7,13 +7,12 @@
     ['Home', '/'],
     ['Stories', '/stories.html'],
     ['About', '/about.html'],
-    ['Support the Archive ☕', '/support.html'],
+    ['Buy us a coffee ☕', 'https://ko-fi.com/theoddarchivequiz'],
     ['Contact', '/contact.html'],
     ['Privacy', '/privacy.html'],
   ];
   const SOCIAL = [
-    ['YouTube', 'https://www.youtube.com/@TheOddArchiveeeeee'],
-    ['Quiz channel', 'https://www.youtube.com/@TheOddArchiveQuiz'],
+    ['YouTube', 'https://www.youtube.com/@OddArchiveQuiz'],
     ['Instagram', 'https://www.instagram.com/theoddarchivequiz/'],
     ['TikTok', 'https://www.tiktok.com/@theoddarchiveeeeee'],
     ['Facebook', 'https://www.facebook.com/1537551032781265'],
@@ -71,4 +70,30 @@ main>h1:first-child,main>h1:first-of-type,.top{padding-right:58px}
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.documentElement.classList.contains('oa-open')) { set(false); btn.focus(); } });
   // Any page can control the menu, e.g. window.oaNav.hide(true) to hide the button.
   window.oaNav = { open: () => set(true), close: () => set(false), hide: h => { btn.style.display = h ? 'none' : ''; if (h) set(false); } };
+})();
+
+// ---- Game page extras (website only; the Android app never shows tip links) ----
+(() => {
+  const KOFI = 'https://ko-fi.com/theoddarchivequiz';
+  if (!/(^|\.)oddarchivequiz\.com$/.test(location.hostname) || window.AndroidApp) return;
+  const game = document.getElementById('game'); if (!game) return;
+  const st = document.createElement('style');
+  st.textContent = `.oa-kofi{display:flex;align-items:center;gap:12px;background:#1d2421;border:1.5px solid #e0c286;border-radius:14px;padding:14px 16px;margin:16px 0;text-decoration:none;color:#f6efdf;font:15px/1.35 system-ui,sans-serif}
+.oa-kofi b{display:block;color:#e0c286;font-size:16px}.oa-kofi .cup{font-size:28px}.oa-kofi .go{margin-left:auto;background:#e0c286;color:#151917;font-weight:700;border-radius:10px;padding:9px 12px;white-space:nowrap}
+.oa-kofi.mini{padding:10px 14px;font-size:14px}.oa-kofi.mini .cup{font-size:20px}`;
+  document.head.appendChild(st);
+  const card = (mini) => { const a = document.createElement('a'); a.className = 'oa-kofi' + (mini ? ' mini' : ''); a.href = KOFI; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = mini ? '<span class="cup">☕</span><span>Enjoying the quiz? Help keep it free.</span><span class="go">Tip</span>'
+      : '<span class="cup">☕</span><span><b>Liked today’s quiz?</b>It’s free and independent. A coffee keeps new questions coming.</span><span class="go">Buy a coffee</span>';
+    return a; };
+  const decorate = () => {
+    if (game.querySelector('.oa-kofi')) return;
+    const res = game.querySelector('#again');            // results screen
+    if (res) { const old = game.querySelector('.tipjar'); if (old) old.remove(); const stack = res.closest('.stack'); (stack || res).after(card(false)); return; }
+    const daily = game.querySelector('.panel.daily');      // game home screen
+    if (daily) daily.after(card(true));
+  };
+  new MutationObserver(decorate).observe(game, { childList: true }); decorate();
+  // /play.html?go=daily (from the homepage button) drops straight into today's quiz.
+  if (new URLSearchParams(location.search).get('go') === 'daily') { const b = document.getElementById('daily'); if (b) b.click(); }
 })();
